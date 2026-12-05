@@ -7,23 +7,32 @@
   <style>
     :root { --bg: #16161a; --fg: #f0f0ee; --dim: #9a9a95; --line: #2e2e34; --card: #1e1e24; --green: #00ff66; --red: #ff3355; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 1.1rem/1.5 system-ui, sans-serif; display: flex; flex-direction: column; }
-    main { flex: 1; width: 100%; max-width: 48rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 1.15rem/1.5 system-ui, sans-serif; display: flex; flex-direction: column; }
+    main { flex: 1; width: 100%; max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 1rem; overflow-y: auto; }
     .slide { display: none; }
     .slide.active { display: block; }
-    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 1rem; padding-left: 12px; border-left: 4px solid var(--red); }
-    h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 1rem; padding-left: 12px; border-left: 4px solid var(--red); }
-    p { margin: 0 0 .9rem; }
-    ol, ul { margin: 0 0 1rem; padding-left: 1.4rem; }
-    li { margin-bottom: .6rem; overflow-wrap: anywhere; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.2rem; padding-left: 14px; border-left: 5px solid var(--red); }
+    h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 1.2rem; padding-left: 14px; border-left: 5px solid var(--red); }
+    p { margin: 0 0 1rem; }
+    ol, ul { margin: 0 0 1rem; padding-left: 1.5rem; }
+    li { margin-bottom: .7rem; overflow-wrap: anywhere; }
     a { color: var(--green); overflow-wrap: anywhere; }
+    code { font: .95em ui-monospace, monospace; color: var(--green); }
     .dim { color: var(--dim); }
-    .src { color: var(--dim); font-size: .9rem; margin-top: 1.2rem; }
-    pre { margin: 0 0 1rem; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font: .85rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .ok { color: var(--green); }
-    .bad { color: var(--red); }
+    .src { color: var(--dim); font-size: .9rem; margin-top: 1.4rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+    .links { list-style: none; padding: 0; }
+    .links li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 1.1rem; }
+    .links b { display: block; color: var(--dim); font-weight: 400; font-size: .9rem; margin-bottom: 2px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--dim); border-radius: 8px; padding: 10px 14px; margin: 0 0 .9rem; }
+    .step.good { border-left-color: var(--green); }
+    .step.fail { border-left-color: var(--red); }
+    .step small { display: block; color: var(--dim); font-size: .85rem; }
+    .step pre { margin: .3rem 0 0; font: .85rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ok { color: var(--green); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
     nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); }
-    button { padding: 8px 16px; font: inherit; cursor: pointer; color: var(--green); background: transparent; border: 1px solid var(--green); border-radius: 6px; }
+    button { padding: 10px 18px; font: inherit; cursor: pointer; color: var(--green); background: transparent; border: 1px solid var(--green); border-radius: 8px; }
     button:disabled { color: var(--dim); border-color: var(--line); cursor: default; }
     #номер { color: var(--dim); }
   </style>
@@ -35,19 +44,19 @@
       <h1>Сдача: «Самые богатые компании мира»</h1>
       <p>Страница с плитками двадцати компаний, которую я собирал по заданиям курса.</p>
       <p class="dim">Автор: Astrix05544</p>
-      <p class="dim">Листай стрелками на клавиатуре или кнопками внизу.</p>
+      <p class="dim">Листай стрелками ← → или пальцем.</p>
     </section>
 
     <section class="slide" id="слайд2">
       <h2>Где посмотреть</h2>
-      <ul>
-        <li>Сайт: <a href="https://astrix05544.github.io/firtas/">https://astrix05544.github.io/firtas/</a></li>
-        <li>Репозиторий: <a href="https://github.com/Astrix05544/firtas">https://github.com/Astrix05544/firtas</a></li>
+      <ul class="links">
+        <li><b>Сайт</b><a href="https://astrix05544.github.io/firtas/">https://astrix05544.github.io/firtas/</a></li>
+        <li><b>Репозиторий</b><a href="https://github.com/Astrix05544/firtas">https://github.com/Astrix05544/firtas</a></li>
       </ul>
     </section>
 
     <section class="slide" id="слайд3">
-      <h2>Одно задание целиком: задание 6</h2>
+      <h2>Задание 6: Поиск</h2>
       <p><strong>Хочу:</strong> Поиск.</p>
       <ol>
         <li>Над сеткой есть поле ввода с подсказкой "Поиск". Пока оно пустое видны все 20 карточек.</li>
@@ -60,23 +69,24 @@
 
     <section class="slide" id="слайд4">
       <h2>Мой возврат: предикат 4 задания 6</h2>
-      <p>Работу принял 28.11.2026. На проверке 05.12.2026 вернул её по предикату 4.</p>
-      <p><strong>Ожидал:</strong> <code>check.sh</code> видит, что надпись «Ничего не найдено» по центру и размером с заголовок.</p>
-      <p><strong>Вижу:</strong> страница без <code>text-align: center</code> проходит проверку зелёной.</p>
-      <p><strong>Что исправлено:</strong> страница не менялась, исправлена проверка: добавлена строка 6.4.</p>
+      <div class="step good"><small>Принял</small>28.11.2026</div>
+      <div class="step fail"><small>Вернул по предикату 4 · 05.12.2026</small>
+        <strong>Ожидал:</strong> проверка видит, что надпись «Ничего не найдено» по центру и размером с заголовок.<br>
+        <strong>Увидел:</strong> страница без <code>text-align: center</code> проходит проверку зелёной.
+      </div>
+      <p><strong>Исправил:</strong> страницу не менял, а проверку поправил: добавил строку 6.4.</p>
       <p class="src">Источник: файл zapis-6.md, раздел «Возврат по заданию 7»</p>
     </section>
 
     <section class="slide" id="слайд5">
       <h2>Проверка, которая поймала поломку</h2>
-      <p>Поломка (сделана нарочно на занятии 7): в правиле надписи убрал <code>text-align: center</code>.</p>
-      <p>Старая проверка поломку не заметила, дыра:</p>
-      <pre><span class="ok">ЗЕЛЁНОЕ</span></pre>
-      <p>Новая проверка на той же странице:</p>
-      <pre><span class="bad">[ НЕТ ] 6.4 Надпись «Ничего не найдено» по центру и размером с заголовок
-        -> у надписи «Ничего не найдено» нет text-align: center, она не по центру
-  КРАСНОЕ</span></pre>
-      <p>На целой странице новая проверка снова <span class="ok">ЗЕЛЁНОЕ</span>.</p>
+      <p><strong>Поломка</strong> (сделана нарочно на занятии 7): в правиле надписи убрал <code>text-align: center</code>, и надпись уехала к левому краю.</p>
+      <div class="step good"><small>1. Старая проверка на сломанной странице: не заметила</small><span class="ok">ЗЕЛЁНОЕ</span></div>
+      <div class="step fail"><small>2. Новая проверка на той же странице: поймала</small>
+<pre><span class="bad">[ НЕТ ] 6.4 Надпись «Ничего не найдено» по центру и размером с заголовок
+      -> у надписи «Ничего не найдено» нет text-align: center, она не по центру
+КРАСНОЕ</span></pre></div>
+      <div class="step good"><small>3. Новая проверка на целой странице: не придирается</small><span class="ok">ЗЕЛЁНОЕ</span></div>
       <p class="src">Источник: файл zapis-7.md, выводы 1, 2 и 3</p>
     </section>
 
@@ -102,7 +112,8 @@
   <script>
     var слайды = document.querySelectorAll(".slide");
     var текущий = 0;
-    var началоКасания = null;
+    var началоX = null;
+    var началоY = null;
 
     function показать() {
       for (var i = 0; i < слайды.length; i++) {
@@ -111,6 +122,7 @@
       document.getElementById("номер").innerText = (текущий + 1) + " из " + слайды.length;
       document.getElementById("назад").disabled = текущий === 0;
       document.getElementById("вперёд").disabled = текущий === слайды.length - 1;
+      document.querySelector("main").scrollTop = 0;
     }
 
     function сдвинуть(шаг) {
@@ -126,14 +138,16 @@
     });
 
     document.addEventListener("touchstart", function (e) {
-      началоКасания = e.touches[0].clientX;
+      началоX = e.touches[0].clientX;
+      началоY = e.touches[0].clientY;
     });
     document.addEventListener("touchend", function (e) {
-      if (началоКасания === null) return;
-      var разница = e.changedTouches[0].clientX - началоКасания;
-      if (разница < -50) сдвинуть(1);
-      if (разница > 50) сдвинуть(-1);
-      началоКасания = null;
+      if (началоX === null) return;
+      var dx = e.changedTouches[0].clientX - началоX;
+      var dy = e.changedTouches[0].clientY - началоY;
+      началоX = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+      сдвинуть(dx < 0 ? 1 : -1);
     });
 
     показать();
